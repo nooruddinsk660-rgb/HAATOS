@@ -1,0 +1,16 @@
+{
+  "name": "haatos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HAATOS — Smart Haat and Cultural Market Management System (illustrative prototype)",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -n server,client -c green,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client && npm run build -w server",
+    "test": "npm run test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
+    "seed": "npm run seed -w server",
+    "build:demo": "npm run build:demo -w client"
+  },
+  "devDependencies": { "concurrently": "^9.1.0" }
+}

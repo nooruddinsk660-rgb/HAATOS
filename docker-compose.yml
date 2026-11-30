@@ -1,0 +1,8 @@
+# Optional: a local MongoDB for the MONGODB_URI adapter.   docker compose up -d   then   MONGODB_URI=mongodb://localhost:27017/haatos npm run dev
+services:
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: ["haatos-mongo:/data/db"]
+volumes:
+  haatos-mongo:
